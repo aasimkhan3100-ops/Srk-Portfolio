@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shah Rukh Khan — King of Bollywood</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-pale: #f5e6b8;
+      --black: #050505;
+      --dark: #0d0d0d;
+      --dark2: #161616;
+      --dark3: #1f1f1f;
+      --white: #f0ece3;
+      --muted: #8a8070;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-follower {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s ease, width 0.3s, height 0.3s;
+      mix-blend-mode: difference;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 60px;
+      background: linear-gradient(to bottom, rgba(5,5,5,0.9) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 60px 80px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 9vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+    .hero-name .gold-line { color: var(--gold); display: block; }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--muted);
+      margin-top: 28px;
+      line-height: 1.6;
+      max-width: 380px;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 50px;
+      margin-top: 60px;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+    .stat-item { }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-cta {
+      margin-top: 52px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 1s 1.1s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 40px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-block;
+      padding: 14px 40px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .btn-ghost:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 40%),
+                  linear-gradient(to top, var(--black) 0%, transparent 30%);
+      z-index: 2;
+    }
+    .hero-image-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a1409 0%, #2a1f0a 40%, #1a1409 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Decorative silhouette */
+    .hero-image-placeholder::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 70%;
+      height: 90%;
+      background: radial-gradient(ellipse at 50% 80%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+
+    /* King silhouette using CSS */
+    .silhouette-container {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 600px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .big-text-bg {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22vw;
+      color: rgba(201,168,76,0.03);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      z-index: 0;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Floating film reel decoration */
+    .film-strip {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 40px;
+      background: var(--dark3);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .film-hole {
+      width: 20px; height: 14px;
+      background: var(--black);
+      border-radius: 3px;
+      margin: 5px auto;
+      flex-shrink: 0;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s forwards;
+      z-index: 5;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollPulse 2s infinite;
+    }
+    .scroll-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { position: relative; }
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--white);
+    }
+    .section-title span { color: var(--gold); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 120px 60px;
+      background: var(--dark);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 100px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-image-box {
+      position: relative;
+    }
+    .about-image-box::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: -20px;
+      right: 20px; bottom: 20px;
+      border: 1px solid rgba(201,168,76,0.3);
+      z-index: 0;
+    }
+    .about-img-inner {
+      width: 100%;
+      padding-bottom: 125%;
+      background: linear-gradient(160deg, #1c1508 0%, #2e2210 50%, #1a1308 100%);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-inner .initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10rem;
+      color: rgba(201,168,76,0.08);
+      position: absolute;
+    }
+    .about-gold-badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 100px; height: 100px;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--black);
+      line-height: 1;
+    }
+    .badge-text {
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+
+    .about-content { }
+    .about-bio {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+      color: rgba(240,236,227,0.75);
+      margin-top: 32px;
+      margin-bottom: 40px;
+    }
+    .about-awards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .award-item {
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      background: var(--dark2);
+    }
+    .award-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+    .award-desc {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── FILMOGRAPHY ─── */
+    #films {
+      padding: 120px 60px;
+      background: var(--black);
+    }
+    .films-header {
+      max-width: 1200px;
+      margin: 0 auto 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .film-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .film-card-inner {
+      padding-bottom: 130%;
+      background: var(--dark3);
+      position: relative;
+      overflow: hidden;
+    }
+    .film-color-1 { background: linear-gradient(160deg, #180a02, #2d1505); }
+    .film-color-2 { background: linear-gradient(160deg, #020e18, #051d2d); }
+    .film-color-3 { background: linear-gradient(160deg, #110218, #22053a); }
+    .film-color-4 { background: linear-gradient(160deg, #011810, #02321e); }
+    .film-color-5 { background: linear-gradient(160deg, #180e02, #302005); }
+    .film-color-6 { background: linear-gradient(160deg, #180202, #340505); }
+
+    .film-year {
+      position: absolute;
+      top: 20px; left: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      z-index: 2;
+    }
+    .film-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 60px 24px 24px;
+      background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, transparent 100%);
+      z-index: 2;
+      transform: translateY(100%);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .film-card:hover .film-info { transform: translateY(0); }
+    .film-title-visible {
+      position: absolute;
+      bottom: 24px; left: 24px; right: 24px;
+      z-index: 2;
+      transition: opacity 0.5s;
+    }
+    .film-card:hover .film-title-visible { opacity: 0; }
+
+    .film-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .film-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+    .film-desc {
+      font-size: 0.72rem;
+      color: rgba(240,236,227,0.6);
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+    .film-big-title {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      z-index: 1;
+    }
+    .film-big-title span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.12);
+      text-align: center;
+      line-height: 1.1;
+      user-select: none;
+    }
+
+    /* ─── AWARDS ─── */
+    #awards {
+      padding: 120px 60px;
+      background: var(--dark);
+    }
+    .awards-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .awards-timeline {
+      margin-top: 70px;
+      position: relative;
+    }
+    .awards-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .award-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 40px;
+      padding: 30px 0 30px 40px;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .award-row::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: 50%;
+      transform: translateY(-50%);
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .award-row:hover { background: rgba(201,168,76,0.03); }
+    .award-year-col {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .award-content-col { }
+    .award-title-row {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .award-org {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+    .award-for {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── BUSINESSES ─── */
+    #business {
+      padding: 120px 60px;
+      background: var(--black);
+    }
+    .biz-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 70px;
+    }
+    .biz-card {
+      padding: 50px;
+      background: var(--dark2);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+      border-top: 2px solid transparent;
+    }
+    .biz-card:hover {
+      background: var(--dark3);
+      border-top-color: var(--gold);
+    }
+    .biz-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .biz-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    .biz-subtitle {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+    .biz-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+    .biz-number {
+      position: absolute;
+      right: 30px; bottom: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: rgba(201,168,76,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ─── QUOTES ─── */
+    #quotes {
+      padding: 120px 60px;
+      background: var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+    #quotes::before {
+      content: '"';
+      position: absolute;
+      top: -60px; left: 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40vw;
+      color: rgba(0,0,0,0.05);
+      line-height: 1;
+    }
+    .quotes-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1.4;
+      text-align: center;
+    }
+    .quote-attribution {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(5,5,5,0.5);
+    }
+    .quote-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 40px;
+    }
+    .q-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(5,5,5,0.2);
+      cursor: none;
+      transition: background 0.3s;
+    }
+    .q-dot.active { background: var(--black); }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      padding: 120px 60px;
+      background: var(--dark);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+    .contact-left { }
+    .contact-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: rgba(240,236,227,0.65);
+      line-height: 1.9;
+      margin-top: 28px;
+    }
+    .contact-details {
+      margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .contact-item-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 80px;
+      padding-top: 2px;
+    }
+    .contact-item-val {
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    .contact-form { }
+    .form-row { margin-bottom: 24px; }
+    .form-label {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--dark2);
+      border: 1px solid rgba(201,168,76,0.15);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      padding: 14px 18px;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-textarea { height: 130px; }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 60px;
+      background: var(--black);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-socials a {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50%       { opacity: 0.4; transform: scaleY(0.7); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 24px 30px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 30px 80px; }
+      #about, #films, #awards, #business, #quotes, #contact { padding: 80px 30px; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+      .films-grid { grid-template-columns: 1fr 1fr; }
+      .biz-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">SRK</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#films">Filmography</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#business">Ventures</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">King of Bollywood</div>
+      <h1 class="hero-name">
+        Shah<br>
+        <span class="gold-line">Rukh</span>
+        Khan
+      </h1>
+      <p class="hero-tagline">Actor. Producer. Visionary.<br>The man who made a billion hearts fall in love.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">100+</div>
+          <div class="stat-label">Films</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">14</div>
+          <div class="stat-label">Filmfare Awards</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Years</div>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="#films" class="btn-primary">View Filmography</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="big-text-bg">SRK</div>
+      <div class="hero-image-placeholder">
+        <div class="silhouette-container">
+          <!-- Decorative SVG figure -->
+          <svg viewBox="0 0 300 580" width="300" height="580" style="opacity:0.35;">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="70%" r="50%">
+                <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="150" cy="500" rx="120" ry="30" fill="url(#glow)"/>
+            <!-- Body silhouette outline -->
+            <path d="M150 60 C130 60 115 75 115 95 C115 115 130 130 150 130 C170 130 185 115 185 95 C185 75 170 60 150 60Z" fill="#c9a84c" opacity="0.5"/>
+            <path d="M115 135 L100 200 L80 280 L90 285 L110 215 L120 240 L120 350 L180 350 L180 240 L190 215 L210 285 L220 280 L200 200 L185 135Z" fill="#c9a84c" opacity="0.4"/>
+            <path d="M120 350 L110 430 L115 440 L140 450 L145 360 Z" fill="#c9a84c" opacity="0.35"/>
+            <path d="M180 350 L190 430 L185 440 L160 450 L155 360 Z" fill="#c9a84c" opacity="0.35"/>
+            <!-- Arms spread iconic pose -->
+            <path d="M100 160 L30 140 L28 148 L100 175 Z" fill="#c9a84c" opacity="0.4"/>
+            <path d="M200 160 L270 140 L272 148 L200 175 Z" fill="#c9a84c" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="film-strip">
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-image-box reveal">
+        <div class="about-img-inner">
+          <span class="initials">SRK</span>
+          <!-- You can replace this with <img src="srk.jpg" alt="Shah Rukh Khan"> -->
+        </div>
+        <div class="about-gold-badge">
+          <span class="badge-num">#1</span>
+          <span class="badge-text">Star</span>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <div class="section-label">The Legend</div>
+        <h2 class="section-title">About <span>SRK</span></h2>
+        <p class="about-bio">
+          Born on November 2, 1965, in New Delhi, Shah Rukh Khan rose from humble beginnings to become the reigning monarch of Bollywood. Known for his magnetic screen presence, razor-sharp wit, and iconic open-armed pose, SRK has captivated audiences across the globe for over three decades. Named one of the most influential people in the world by TIME Magazine, he stands as a testament to the power of resilience, talent, and sheer charisma.
+        </p>
+        <div class="about-awards">
+          <div class="award-item">
+            <div class="award-num">14</div>
+            <div class="award-desc">Filmfare Best Actor</div>
+          </div>
+          <div class="award-item">
+            <div class="award-num">6</div>
+            <div class="award-desc">Screen Awards</div>
+          </div>
+          <div class="award-item">
+            <div class="award-num">$770M</div>
+            <div class="award-desc">Net Worth</div>
+          </div>
+          <div class="award-item">
+            <div class="award-num">4B+</div>
+            <div class="award-desc">Fan Following</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILMOGRAPHY -->
+  <section id="films">
+    <div class="films-header reveal">
+      <div>
+        <div class="section-label">Iconic Roles</div>
+        <h2 class="section-title">Film<span>ography</span></h2>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);max-width:300px;line-height:1.8;">A journey through cinematic masterpieces that redefined Indian storytelling.</p>
+    </div>
+    <div class="films-grid">
+
+      <div class="film-card reveal">
+        <div class="film-card-inner film-color-1">
+          <div class="film-big-title"><span>DDLJ</span></div>
+          <div class="film-year">1995</div>
+          <div class="film-title-visible">
+            <div class="film-name">Dilwale Dulhania Le Jayenge</div>
+          </div>
+          <div class="film-info">
+            <div class="film-name">DDLJ</div>
+            <div class="film-role">Raj Malhotra</div>
+            <div class="film-desc">The longest running film in Bollywood history. A timeless love story that set the gold standard for romance.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-card-inner film-color-2">
+          <div class="film-big-title"><span>Baazigar</span></div>
+          <div class="film-year">1993</div>
+          <div class="film-title-visible">
+            <div class="film-name">Baazigar</div>
+          </div>
+          <div class="film-info">
+            <div class="film-name">Baazigar</div>
+            <div class="film-role">Ajay Sharma / Vicky Malhotra</div>
+            <div class="film-desc">The role that shattered the conventional hero mold. SRK played a ruthless anti-hero with chilling precision.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-card-inner film-color-3">
+          <div class="film-big-title"><span>Kuch Kuch Hota Hai</span></div>
+          <div class="film-year">1998</div>
+          <div class="film-title-visible">
+            <div class="film-name">Kuch Kuch Hota Hai</div>
+          </div>
+          <div class="film-info">
+            <div class="film-name">Kuch Kuch Hota Hai</div>
+            <div class="film-role">Rahul Khanna</div>
+            <div class="film-desc">A cultural phenomenon. The film that defined a generation and remains the benchmark for romantic cinema.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-card-inner film-color-4">
+          <div class="film-big-title"><span>Chak De India</span></div>
+          <div class="film-year">2007</div>
+          <div class="film-title-visible">
+            <div class="film-name">Chak De! India</div>
+          </div>
+          <div class="film-info">
+            <div class="film-name">Chak De! India</div>
+            <div class="film-role">Kabir Khan</div>
+            <div class="film-desc">A masterclass in understated performance. SRK proved he could conquer any genre, winning hearts with grit and dignity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-card-inner film-color-5">
+          <div class="film-big-title"><span>My Name Is Khan</span></div>
+          <div class="film-year">2010</div>
+          <div class="film-title-visible">
+            <div class="film-name">My Name Is Khan</div>
+          </div>
+          <div class="film-info">
+            <div class="film-name">My Name Is Khan</div>
+            <div class="film-role">Rizwan Khan</div>
+            <div class="film-desc">One of his most complex and moving performances, earning global acclaim and touching millions of lives.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-card-inner film-color-6">
+          <div class="film-big-title"><span>Pathaan</span></div>
+          <div class="film-year">2023</div>
+          <div class="film-title-visible">
+            <div class="film-name">Pathaan</div>
+          </div>
+          <div class="film-info">
+            <div class="film-name">Pathaan</div>
+            <div class="film-role">Pathaan</div>
+            <div class="film-desc">The triumphant comeback. Pathaan shattered every box office record and reminded the world why SRK is King.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <div class="awards-inner">
+      <div class="reveal">
+        <div class="section-label">Recognition</div>
+        <h2 class="section-title">Awards &amp; <span>Honours</span></h2>
+      </div>
+      <div class="awards-timeline">
+
+        <div class="award-row reveal">
+          <div class="award-year-col">2023</div>
+          <div class="award-content-col">
+            <div class="award-title-row">Crystal Award — World Economic Forum</div>
+            <div class="award-org">World Economic Forum · Davos</div>
+            <div class="award-for">For extraordinary contributions to arts and culture</div>
+          </div>
+        </div>
+
+        <div class="award-row reveal">
+          <div class="award-year-col">2023</div>
+          <div class="award-content-col">
+            <div class="award-title-row">Best Actor · Filmfare Awards</div>
+            <div class="award-org">Filmfare · 14th Win</div>
+            <div class="award-for">Pathaan — Record-setting 14th Filmfare Best Actor</div>
+          </div>
+        </div>
+
+        <div class="award-row reveal">
+          <div class="award-year-col">2014</div>
+          <div class="award-content-col">
+            <div class="award-title-row">Padma Shri</div>
+            <div class="award-org">Government of India</div>
+            <div class="award-for">Highest civilian honour for contributions to Indian cinema</div>
+          </div>
+        </div>
+
+        <div class="award-row reveal">
+          <div class="award-year-col">2011</div>
+          <div class="award-content-col">
+            <div class="award-title-row">Ordre des Arts et des Lettres</div>
+            <div class="award-org">Government of France</div>
+            <div class="award-for">For significant contributions to the arts globally</div>
+          </div>
+        </div>
+
+        <div class="award-row reveal">
+          <div class="award-year-col">2007</div>
+          <div class="award-content-col">
+            <div class="award-title-row">Honorary Doctorate</div>
+            <div class="award-org">University of Edinburgh</div>
+            <div class="award-for">For philanthropy and global cultural impact</div>
+          </div>
+        </div>
+
+        <div class="award-row reveal">
+          <div class="award-year-col">1998</div>
+          <div class="award-content-col">
+            <div class="award-title-row">Best Actor · Filmfare Awards</div>
+            <div class="award-org">Filmfare</div>
+            <div class="award-for">Kuch Kuch Hota Hai</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS VENTURES -->
+  <section id="business">
+    <div class="biz-inner">
+      <div class="reveal">
+        <div class="section-label">Beyond Cinema</div>
+        <h2 class="section-title">Business <span>Ventures</span></h2>
+      </div>
+      <div class="biz-grid">
+
+        <div class="biz-card reveal">
+          <span class="biz-icon">🎬</span>
+          <div class="biz-title">Red Chillies Entertainment</div>
+          <div class="biz-subtitle">Film Production &amp; VFX</div>
+          <div class="biz-desc">Founded in 2002, Red Chillies Entertainment has produced some of Bollywood's biggest blockbusters and runs one of India's most advanced VFX studios, Red Chillies VFX, with over 20 international projects.</div>
+          <div class="biz-number">01</div>
+        </div>
+
+        <div class="biz-card reveal">
+          <span class="biz-icon">🏏</span>
+          <div class="biz-title">Kolkata Knight Riders</div>
+          <div class="biz-subtitle">IPL Cricket Franchise</div>
+          <div class="biz-desc">Co-owner of the iconic KKR franchise since IPL's inception in 2008. The team has won the IPL championship multiple times and is one of the most valuable cricket franchises globally.</div>
+          <div class="biz-number">02</div>
+        </div>
+
+        <div class="biz-card reveal">
+          <span class="biz-icon">🎭</span>
+          <div class="biz-title">Dreamz Unlimited</div>
+          <div class="biz-subtitle">Entertainment Company</div>
+          <div class="biz-desc">A production company co-founded with director Aziz Mirza and actress Juhi Chawla, responsible for numerous critically acclaimed projects in Indian cinema and television.</div>
+          <div class="biz-number">03</div>
+        </div>
+
+        <div class="biz-card reveal">
+          <span class="biz-icon">🌍</span>
+          <div class="biz-title">Philanthropy</div>
+          <div class="biz-subtitle">Meer Foundation</div>
+          <div class="biz-desc">Through the Meer Foundation, SRK funds reconstructive surgeries for acid attack survivors, supports education for girl children, and drives meaningful social change across India.</div>
+          <div class="biz-number">04</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section id="quotes">
+    <div class="quotes-inner">
+      <div id="quoteText" class="quote-main" style="transition: opacity 0.5s;">
+        "Success is not a good teacher. Failure makes you humble."
+      </div>
+      <div class="quote-attribution">— Shah Rukh Khan</div>
+      <div class="quote-dots">
+        <div class="q-dot active" onclick="setQuote(0)"></div>
+        <div class="q-dot" onclick="setQuote(1)"></div>
+        <div class="q-dot" onclick="setQuote(2)"></div>
+        <div class="q-dot" onclick="setQuote(3)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Contact <span>SRK</span></h2>
+        <p class="contact-desc">
+          For film projects, brand collaborations, speaking engagements, or fan inquiries, reach out through the official channels below.
+        </p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-label">Agency</span>
+            <span class="contact-item-val">Red Chillies Entertainment, Mumbai</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Email</span>
+            <span class="contact-item-val">info@redchillies.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Social</span>
+            <span class="contact-item-val">@iamsrk · 45M+ Followers</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Office</span>
+            <span class="contact-item-val">Mannat, Band Stand, Bandra, Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Enter your name" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" placeholder="Film project / Collaboration / Other" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Write your message..."></textarea>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;text-align:center;cursor:none;" onclick="alert('Message sent! 💛')">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Shah Rukh Khan</div>
+    <div class="footer-copy">© 2024 Shah Rukh Khan. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Cursor ── */
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    let mx = -100, my = -100, fx = -100, fy = -100;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 5 + 'px';
+      cursor.style.top  = my - 5 + 'px';
+    });
+    function animFollower() {
+      fx += (mx - fx) * 0.12;
+      fy += (my - fy) * 0.12;
+      follower.style.left = fx - 18 + 'px';
+      follower.style.top  = fy - 18 + 'px';
+      requestAnimationFrame(animFollower);
+    }
+    animFollower();
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── Quote rotator ── */
+    const quotes = [
+      "Success is not a good teacher. Failure makes you humble.",
+      "I want to be remembered as an actor who gave his heart to every role he played.",
+      "When you love someone, you don't need them to love you back the same way. Love is not a transaction.",
+      "Whatever you do, if you do it with your whole heart, it won't be unsuccessful. You will have given your best."
+    ];
+    const dots = document.querySelectorAll('.q-dot');
+    let qIdx = 0;
+
+    function setQuote(idx) {
+      const el = document.getElementById('quoteText');
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = `"${quotes[idx]}"`;
+        el.style.opacity = '1';
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        qIdx = idx;
+      }, 400);
+    }
+
+    setInterval(() => setQuote((qIdx + 1) % quotes.length), 5000);
+  </script>
+</body>
+</html>
